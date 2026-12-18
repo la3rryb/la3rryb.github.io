@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>911每日一赛_911每日一赛玩法规则_911每日一赛在线挑战</title>
+<meta name="description" content="911每日一赛是面向城市竞技爱好者的每日挑战品牌，提供赛事日程、玩法规则、榜单挑战与新手入门指南，天天开赛，人人可参与。">
+<meta name="keywords" content="911每日一赛,每日挑战赛,线上竞技赛,城市挑战赛,赛事日程">
+<meta name="theme-color" content="#0e2a47">
+<link rel="canonical" href="https://www.911dailyrace.example/">
+<style>
+  :root{
+    --brand:#0f4c81;
+    --brand-2:#1c7fb8;
+    --accent:#f2994a;
+    --accent-2:#e0662f;
+    --ink:#12212f;
+    --ink-2:#3d5468;
+    --muted:#6b8299;
+    --line:#d8e4ee;
+    --bg:#f3f8fc;
+    --bg-2:#e8f2f9;
+    --card:#ffffff;
+    --ok:#1f9d6b;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(15,76,129,.10);
+    --shadow-2:0 18px 44px rgba(15,76,129,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:1rem;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover,a:focus-visible{color:var(--accent-2);text-decoration:underline;outline:2px solid transparent}
+  button{font:inherit;cursor:pointer}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+  h1{font-size:clamp(1.7rem,4.4vw,2.9rem);letter-spacing:.5px}
+  h2{font-size:clamp(1.35rem,2.8vw,2rem);color:var(--brand)}
+  h3{font-size:1.12rem;color:var(--ink)}
+  p{margin:0 0 1em}
+  .wrap{width:min(1180px,92vw);margin-inline:auto}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(243,248,252,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+  .logo{
+    display:flex;align-items:center;gap:.5rem;
+    font-weight:800;font-size:1.15rem;color:var(--brand);
+    letter-spacing:.5px;white-space:nowrap;
+  }
+  .logo-mark{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2) 60%,var(--accent));
+    color:#fff;display:grid;place-items:center;font-size:.82rem;font-weight:700;
+  }
+  nav.main{margin-left:auto}
+  nav.main ul{list-style:none;display:flex;gap:.15rem;margin:0;padding:0}
+  nav.main a{
+    display:block;padding:.5rem .78rem;border-radius:999px;
+    font-size:.94rem;color:var(--ink-2);font-weight:600;
+  }
+  nav.main a:hover{background:var(--bg-2);color:var(--brand);text-decoration:none}
+  nav.main a.active{background:var(--brand);color:#fff}
+  .nav-toggle{
+    display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+    border-radius:10px;padding:.5rem .8rem;font-weight:700;
+  }
+  .searchbox{position:relative;display:flex;align-items:center}
+  .searchbox input{
+    width:190px;padding:.5rem .8rem;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);font-size:.9rem;
+  }
+  .searchbox input:focus{outline:2px solid var(--brand-2);border-color:transparent}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(140deg,#0e2a47 0%,#0f4c81 45%,#1c7fb8 100%);
+    color:#fff;padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2.6rem,7vw,5rem);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;
+    background:radial-gradient(circle,rgba(242,153,74,.35),transparent 62%);
+    pointer-events:none;
+  }
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+  .hero h1{color:#fff}
+  .hero .lead{font-size:clamp(1rem,1.7vw,1.16rem);color:#d7e7f5;max-width:34em}
+  .tag-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 1.6rem}
+  .tag{
+    display:inline-block;padding:.28rem .8rem;border-radius:999px;font-size:.83rem;font-weight:600;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#eaf3fb;
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:.8rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.45rem;
+    padding:.72rem 1.35rem;border-radius:999px;border:0;font-weight:700;font-size:.96rem;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn-primary{background:var(--accent);color:#2b1400;box-shadow:0 8px 22px rgba(224,102,47,.35)}
+  .btn-primary:hover{background:#ffb066;transform:translateY(-2px);text-decoration:none;color:#2b1400}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px);text-decoration:none;color:#fff}
+  .hero-card{
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+    border-radius:var(--radius);padding:1.1rem;backdrop-filter:blur(6px);
+  }
+  .hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover}
+  .hero-card .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem;text-align:center}
+  .stat-row b{display:block;font-size:1.3rem;color:#ffd9a8}
+  .stat-row span{font-size:.8rem;color:#c9dcec}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(2.2rem,5vw,3.8rem) 0}
+  section.alt{background:var(--bg-2)}
+  .sec-head{max-width:52em;margin-bottom:1.8rem}
+  .sec-head p{color:var(--ink-2)}
+  .eyebrow{
+    display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:1.5px;
+    color:var(--accent-2);text-transform:uppercase;margin-bottom:.4rem;
+  }
+
+  /* filter tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.4rem;padding:0;list-style:none}
+  .tab{
+    padding:.42rem 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+    color:var(--ink-2);font-size:.9rem;font-weight:600;transition:.18s;
+  }
+  .tab:hover{border-color:var(--brand-2);color:var(--brand)}
+  .tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow-2);border-color:#b9d4e6}
+  .card:focus-within{box-shadow:var(--shadow-2);border-color:var(--brand-2)}
+  .card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+  .card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1}
+  .card-body h3{margin-bottom:.35rem}
+  .card-body p{color:var(--ink-2);font-size:.93rem;flex:1}
+  .pill{
+    align-self:flex-start;font-size:.74rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;
+    background:#e7f1fa;color:var(--brand);margin-bottom:.55rem;
+  }
+  .meta-row{
+    display:flex;align-items:center;gap:.7rem;margin-top:.9rem;padding-top:.8rem;
+    border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted);
+  }
+  .meta-row .spacer{flex:1}
+  .icon-btn{
+    background:transparent;border:1px solid var(--line);border-radius:999px;
+    padding:.28rem .72rem;font-size:.82rem;color:var(--ink-2);display:inline-flex;gap:.35rem;align-items:center;
+    transition:.16s;
+  }
+  .icon-btn:hover{border-color:var(--brand-2);color:var(--brand);background:var(--bg)}
+  .icon-btn.liked{background:#eaf6ef;border-color:#9bd6b7;color:var(--ok)}
+  .icon-btn.saved{background:#fff3e6;border-color:#f5bd8e;color:var(--accent-2)}
+
+  /* rules */
+  .rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+  .rule{
+    background:#fff;border-left:4px solid var(--brand-2);border-radius:12px;padding:1.1rem 1.2rem;
+    box-shadow:var(--shadow);
+  }
+  .rule h3{color:var(--brand);font-size:1rem}
+  .rule p{font-size:.92rem;color:var(--ink-2);margin:0}
+  .rule b{color:var(--accent-2)}
+
+  /* split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+  .split img{border-radius:var(--radius);box-shadow:var(--shadow-2)}
+  .checklist{list-style:none;padding:0;margin:0}
+  .checklist li{position:relative;padding-left:1.75rem;margin-bottom:.6rem;color:var(--ink-2)}
+  .checklist li::before{
+    content:"✓";position:absolute;left:0;top:0;width:1.25rem;height:1.25rem;
+    background:var(--brand-2);color:#fff;border-radius:50%;font-size:.75rem;
+    display:grid;place-items:center;font-weight:700;
+  }
+
+  /* schedule table */
+  .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:620px}
+  caption{text-align:left;padding:.9rem 1.1rem;font-size:.86rem;color:var(--muted)}
+  th,td{padding:.78rem 1.05rem;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem}
+  th{background:var(--bg-2);color:var(--brand);font-weight:700;white-space:nowrap}
+  tbody tr:hover{background:#f7fbfe}
+  td .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:.45rem;vertical-align:middle}
+
+  /* ranking */
+  .rank-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+  .rank-item{
+    display:flex;align-items:center;gap:1rem;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:.85rem 1.1rem;transition:.18s;
+  }
+  .rank-item:hover{border-color:var(--brand-2);box-shadow:var(--shadow);transform:translateX(4px)}
+  .rank-no{
+    width:2.2rem;height:2.2rem;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;
+    font-weight:800;background:var(--bg-2);color:var(--brand)
+  }
+  .rank-item:nth-child(1) .rank-no{background:linear-gradient(135deg,#f2994a,#e0662f);color:#fff}
+  .rank-item:nth-child(2) .rank-no{background:linear-gradient(135deg,#9fb8cc,#6b8299);color:#fff}
+  .rank-item:nth-child(3) .rank-no{background:linear-gradient(135deg,#d4a06a,#b1763f);color:#fff}
+  .rank-item b{display:block}
+  .rank-item small{color:var(--muted);font-size:.82rem}
+  .rank-score{margin-left:auto;font-weight:800;color:var(--brand)}
+
+  /* faq */
+  .faq{display:grid;gap:.7rem;max-width:60em}
+  details{
+    background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  }
+  details[open]{border-color:var(--brand-2);box-shadow:var(--shadow)}
+  summary{
+    cursor:pointer;padding:.95rem 1.15rem;font-weight:700;color:var(--ink);
+    display:flex;align-items:center;gap:.6rem;list-style:none;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"＋";color:var(--accent-2);font-weight:800}
+  details[open] summary::before{content:"－"}
+  details p{padding:0 1.15rem 1.05rem;margin:0;color:var(--ink-2);font-size:.94rem}
+
+  /* toast & modal */
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+    background:#12212f;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+    font-size:.9rem;font-weight:600;z-index:200;box-shadow:var(--shadow-2);
+    transition:transform .3s cubic-bezier(.2,.9,.3,1);
+  }
+  .toast.show{transform:translate(-50%,0)}
+  .modal{
+    position:fixed;inset:0;background:rgba(14,42,71,.55);display:none;
+    place-items:center;z-index:180;padding:1rem;
+  }
+  .modal.open{display:grid}
+  .modal-box{
+    background:#fff;border-radius:var(--radius);padding:1.6rem;width:min(520px,92vw);
+    box-shadow:var(--shadow-2);animation:pop .22s ease;
+  }
+  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-box h3{color:var(--brand)}
+  .modal-box label{display:block;font-size:.86rem;font-weight:600;color:var(--ink-2);margin:.7rem 0 .3rem}
+  .modal-box input,.modal-box textarea,.modal-box select{
+    width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);
+  }
+  .modal-box input:focus,.modal-box textarea:focus,.modal-box select:focus{outline:2px solid var(--brand-2);border-color:transparent}
+  .modal-actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.2rem}
+
+  /* back to top */
+  .to-top{
+    position:fixed;right:1.1rem;bottom:1.3rem;width:46px;height:46px;border-radius:50%;
+    border:0;background:var(--brand);color:#fff;font-size:1.1rem;display:none;place-items:center;
+    box-shadow:var(--shadow-2);z-index:150;
+  }
+  .to-top.show{display:grid}
+  .to-top:hover{background:var(--brand-2)}
+
+  /* footer */
+  footer.site{background:#0e2a47;color:#c3d6e6;padding:2.6rem 0 1.6rem;margin-top:0}
+  footer.site h3{color:#fff;font-size:1rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+  footer.site a{color:#a9c7df}
+  footer.site a:hover{color:#ffd9a8}
+  footer.site ul{list-style:none;padding:0;margin:0}
+  footer.site li{margin-bottom:.4rem;font-size:.9rem}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1rem;
+    display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#8fb0c9;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+    .split{grid-template-columns:1fr;gap:1.4rem}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .searchbox input{width:150px}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:block}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+      display:none;padding:.7rem 4vw 1.1rem;
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:.2rem}
+    nav.main a{padding:.7rem .8rem;border-radius:10px}
+    .searchbox{order:3;width:100%;margin-top:.5rem}
+    .searchbox input{width:100%}
+    .bar{flex-wrap:wrap}
+    .hero{padding-top:1.8rem}
+    .foot-grid{grid-template-columns:1fr}
+    section{padding:1.9rem 0}
+    .stat-row{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="911每日一赛 首页">
+      <span class="logo-mark" aria-hidden="true">911</span>
+      911每日一赛
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#schedule" class="nav-link">赛事日程</a></li>
+        <li><a href="#races" class="nav-link">今日挑战</a></li>
+        <li><a href="#rules" class="nav-link">玩法规则</a></li>
+        <li><a href="#ranking" class="nav-link">成绩榜单</a></li>
+        <li><a href="#guide" class="nav-link">新手入门</a></li>
+        <li><a href="#faq" class="nav-link">常见问题</a></li>
+      </ul>
+      <div class="searchbox">
+        <input type="search" id="searchInput" placeholder="搜索挑战项目…" aria-label="搜索挑战项目">
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">911每日一赛：每天一场，和你所在城市的节奏一起奔跑</h1>
+        <p class="lead">
+          911每日一赛是一种更轻、更公平的日常挑战形式。我们不把胜负压在单次大赛上，而是把挑战拆成每天一次的小目标：
+          一次限时答题、一次配速跑、一次耐力比拼、一次创意提交。365 天，365 场，参与门槛低到只要一部手机，成绩积累却足以拉开真正的差距。
+        </p>
+        <div class="tag-row">
+          <span class="tag"># 每天开赛</span>
+          <span class="tag"># 全国榜单</span>
+          <span class="tag"># 零门槛参与</span>
+          <span class="tag"># 数据可查</span>
+          <span class="tag"># 城市组队</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#races">查看今日挑战 →</a>
+          <a class="btn btn-ghost" href="#schedule">查看完整赛程</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=70"
+             alt="清晨城市跑道上正在训练的 911每日一赛 参赛者" loading="eager" width="1000" height="625">
+        <div class="stat-row">
+          <div><b>365</b><span>全年场次</span></div>
+          <div><b>24</b><span>合作城市</span></div>
+          <div><b>0</b><span>报名费用</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule" class="alt" aria-labelledby="scheduleTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Schedule</span>
+        <h2 id="scheduleTitle">911每日一赛 本周赛程安排</h2>
+        <p>
+          每一场 911每日一赛 都会提前七天公布项目、时段与评分方式，方便你安排作息。周一到周日形成“体能—策略—创意”的循环节奏，
+          既避免单一项目的过度消耗，也让不同类型的参与者都能找到擅长的位置。所有场次均在开赛后 24 小时内开放成绩回传与复核申请。
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>911每日一赛 2026 年 12 月第 1 周赛程（示例，以站内公告为准）</caption>
+          <thead>
+            <tr><th scope="col">日期</th><th scope="col">项目</th><th scope="col">时段</th><th scope="col">参与形式</th><th scope="col">状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>12月1日 周一</td><td>3 公里限时配速跑</td><td>06:00–22:00</td><td>户外打卡</td><td><span class="dot"></span>已结束</td></tr>
+            <tr><td>12月2日 周二</td><td>60 秒策略答题</td><td>08:00–23:30</td><td>在线答题</td><td><span class="dot"></span>已结束</td></tr>
+            <tr><td>12月3日 周三</td><td>核心耐力循环</td><td>全天</td><td>视频计数</td><td><span class="dot"></span>进行中</td></tr>
+            <tr><td>12月4日 周四</td><td>城市地标定向</td><td>09:00–20:00</td><td>组队探索</td><td><span class="dot"></span>报名开放</td></tr>
+            <tr><td>12月5日 周五</td><td>90 秒创意提交</td><td>12:00–22:00</td><td>图文投稿</td><td><span class="dot"></span>报名开放</td></tr>
+            <tr><td>12月6日 周六</td><td>双人接力六公里</td><td>07:00–19:00</td><td>双人协作</td><td><span class="dot"></span>报名开放</td></tr>
+            <tr><td>12月7日 周日</td><td>月度总榜冲刺</td><td>10:00–21:00</td><td>综合挑战</td><td><span class="dot"></span>报名开放</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="races" aria-labelledby="racesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Today</span>
+        <h2 id="racesTitle">今日挑战与近期热门项目</h2>
+        <p>
+          点击下方标签可按项目类型筛选，也可以使用页头搜索框快速定位。每一个 911每日一赛 项目都标注了参与难度、耗时与积分权重，
+          建议新手先从“入门”标签开始，连续完成七天后再挑战高强度项目。
+        </p>
+      </div>
+
+      <ul class="tabs" role="tablist" aria-label="挑战项目筛选">
+        <li><button class="tab" role="tab" aria-selected="true" data-filter="all">全部</button></li>
+        <li><button class="tab" role="tab" aria-selected="false" data-filter="run">耐力跑</button></li>
+        <li><button class="tab" role="tab" aria-selected="false" data-filter="quiz">策略答题</button></li>
+        <li><button class="tab" role="tab" aria-selected="false" data-filter="team">组队协作</button></li>
+        <li><button class="tab" role="tab" aria-selected="false" data-filter="create">创意投稿</button></li>
+      </ul>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-tag="run">
+          <img src="https://images.unsplash.com/photo-1552674605-d9d29e410452?auto=format&fit=crop&w=800&q=70"
+               alt="跑者在城市河岸步道进行 911每日一赛 三公里限时配速跑" loading="lazy" width="800" height="450">
+          <div class="card-body">
+            <span class="pill">耐力跑 · 中等</span>
+            <h3>3 公里限时配速跑</h3>
+            <p>最受欢迎的 911每日一赛 入门项目。不限场地，用任意运动记录工具上传轨迹，系统按平均配速与完成时间统一折算积分，避免不同地形带来的不公平。</p>
+            <div class="meta-row">
+              <span>约 18 分钟</span>
+              <span class="spacer"></span>
+              <button class="icon-btn like-btn" data-count="326">👍 <span>326</span></button>
+              <button class="icon-btn save-btn">🔖 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="quiz">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70"
+               alt="参与者在平板上完成 911每日一赛 六十秒策略答题项目" loading="lazy" width="800" height="450">
+          <div class="card-body">
+            <span class="pill">策略答题 · 入门</span>
+            <h3>60 秒策略答题</h3>
+            <p>题目来自城市交通、公共安全与日常应急常识，60 秒内完成 12 题，答对越多积分越高。错题会在次日复盘时给出解析，让 911每日一赛 成为真正的知识积累。</p>
+            <div class="meta-row">
+              <span>约 1 分钟</span>
+              <span class="spacer"></span>
+              <button class="icon-btn like-btn" data-count="451">👍 <span>451</span></button>
+              <button class="icon-btn save-btn">🔖 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="run">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=70"
+               alt="室内进行核心耐力循环训练的运动者，对应 911每日一赛 体能项目" loading="lazy" width="800" height="450">
+          <div class="card-body">
+            <span class="pill">耐力 · 中等</span>
+            <h3>核心耐力循环</h3>
+            <p>四个动作、三轮循环、全程视频计数。911每日一赛 的裁判体系采用双人交叉复核，保证动作标准的前提下再比完成速度，避免“快而变形”。</p>
+            <div class="meta-row">
+              <span>约 15 分钟</span>
+              <span class="spacer"></span>
+              <button class="icon-btn like-btn" data-count="208">👍 <span>208</span></button>
+              <button class="icon-btn save-btn">🔖 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="team">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=70"
+               alt="两名队友在城市街头讨论 911每日一赛 城市地标定向路线" loading="lazy" width="800" height="450">
+          <div class="card-body">
+            <span class="pill">组队 · 进阶</span>
+            <h3>城市地标定向</h3>
+            <p>两人一组，在限定时间内按顺序打卡城市地标。911每日一赛 鼓励“能走路就不打车”，路线设计刻意避开主干道，把城市被忽略的街巷重新变成赛道。</p>
+            <div class="meta-row">
+              <span>约 90 分钟</span>
+              <span class="spacer"></span>
+              <button class="icon-btn like-btn" data-count="174">👍 <span>174</span></button>
+              <button class="icon-btn save-btn">🔖 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="create">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=70"
+               alt="创作者在笔记本上准备 911每日一赛 九十秒创意提交作品" loading="lazy" width="800" height="450">
+          <div class="card-body">
+            <span class="pill">创意 · 进阶</span>
+            <h3>90 秒创意提交</h3>
+            <p>围绕每周主题提交一段 90 秒内的方案或短视频，由社区投票与评委打分共同决定名次。911每日一赛 不追求华丽制作，只看想法是否清楚、是否落地。</p>
+            <div class="meta-row">
+              <span>约 40 分钟</span>
+              <span class="spacer"></span>
+              <button class="icon-btn like-btn" data-count="289">👍 <span>289</span></button>
+              <button class="icon-btn save-btn">🔖 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="team">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70"
+               alt="双人跑者在郊外公路进行 911每日一赛 六公里接力" loading="lazy" width="800" height="450">
+          <div class="card-body">
+            <span class="pill">组队 · 高难度</span>
+            <h3>双人接力六公里</h3>
+            <p>一人跑前三公里，一人在交接点等待并完成后三公里。911每日一赛 的周末重头戏，考验的不只是个人配速，还有队友之间对节奏的判断与信任。</p>
+            <div class="meta-row">
+              <span>约 45 分钟</span>
+              <span class="spacer"></span>
+              <button class="icon-btn like-btn" data-count="397">👍 <span>397</span></button>
+              <button class="icon-btn save-btn">🔖 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="noResult" style="display:none;color:var(--muted);padding:1rem 0;">没有匹配的挑战项目，试试其他关键词，例如“配速”“答题”“接力”。</p>
+    </div>
+  </section>
+
+  <section id="rules" class="alt" aria-labelledby="rulesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Rules</span>
+        <h2 id="rulesTitle">911每日一赛 玩法规则：公平来自透明</h2>
+        <p>
+          很多人第一次接触 911每日一赛 会问：每天比一次，会不会很累？答案取决于你怎么看。我们的规则核心不是“更快”，而是“更稳”。
+          下面六条是所有场次通用的基础规则，任何项目的特殊要求都会在赛前公告中单独列出。
+        </p>
+      </div>
+      <div class="rule-grid">
+        <div class="rule">
+          <h3>规则一：每日单场</h3>
+          <p>911每日一赛 每天只设一场正式项目，避免多线作战消耗精力。错过当天的场次不会丢失整月资格，次日可正常参与。</p>
+        </div>
+        <div class="rule">
+          <h3>规则二：积分累计</h3>
+          <p>单场名次带来<b>名次分</b>，按时完赛带来<b>完成分</b>，连续参与 7 天触发<b>稳定分</b>，三者相加构成月度总排名。</p>
+        </div>
+        <div class="rule">
+          <h3>规则三：成绩复核</h3>
+          <p>成绩公布后 24 小时内可申请复核，系统随机调取两名兼职裁判交叉复看，复核结论当日反馈，不收取任何费用。</p>
+        </div>
+        <div class="rule">
+          <h3>规则四：城市加成</h3>
+          <p>同一城市的参与人数达到阈值后，整城获得<b>城市加成</b>，用于补偿不同地区的通勤与场地差异，这也是 911每日一赛 强调地域公平的方式。</p>
+        </div>
+        <div class="rule">
+          <h3>规则五：健康优先</h3>
+          <p>所有体能项目均设有身体状态自检环节，参与者可在开赛前无理由退出并改约，退出记录不影响后续参与资格。</p>
+        </div>
+        <div class="rule">
+          <h3>规则六：作品归属</h3>
+          <p>创意类项目的作品版权归创作者本人所有，911每日一赛 仅在赛事展示与年度合集范围内使用，并注明作者与城市。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="storyTitle">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Background</span>
+        <h2 id="storyTitle">为什么需要 911每日一赛 这种形式？</h2>
+        <p>
+          大型赛事的问题很现实：报名要抢、备赛要挤时间、一旦缺席就要等半年。很多人对运动与挑战的热情，其实死在了“等待”这件事上。
+          911每日一赛 把等待周期压缩到 24 小时，让参与变成一种生活节奏，而不是一次性的冲刺。
+        </p>
+        <p>
+          我们观察到，真正能长期坚持下来的人，往往不是天赋最好的，而是最容易开始的那一批。911每日一赛 的每一个项目都经过“碎片时间测试”——
+          45 分钟以内能完成热身、正式挑战与成绩回传，才有可能被纳入赛程。
+        </p>
+        <ul class="checklist">
+          <li>项目时长控制在 45 分钟内，适配通勤与午休</li>
+          <li>成绩标准全国统一，地域差异用加成系数补偿</li>
+          <li>连续参与有奖励，但中断不惩罚</li>
+          <li>所有榜单公开可查，评分口径提前公示</li>
+          <li>创意类项目采用社区投票与专业评审双轨制</li>
+        </ul>
+      </div>
+      <img src="https://images.unsplash.com/photo-1461897104016-0b3b00cc81ee?auto=format&fit=crop&w=900&q=70"
+           alt="清晨阳光下的城市广场，911每日一赛 的参与者正在集合热身" loading="lazy" width="900" height="600">
+    </div>
+  </section>
+
+  <section id="ranking" class="alt" aria-labelledby="rankingTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Ranking</span>
+        <h2 id="rankingTitle">2026 年 12 月城市挑战榜</h2>
+        <p>
+          榜单每周一中午更新，综合当周七场 911每日一赛 的平均积分、参与稳定性与复核通过率计算。榜单不设永久席位，
+          每周都是一次重新开始，这也是我们坚持“每日一赛”而非“年度一赛”的原因。
+        </p>
+      </div>
+      <ol class="rank-list">
+        <li class="rank-item">
+          <span class="rank-no">1</span>
+          <span><b>成都 · 少城夜跑联队</b><small>参与 7 场 / 复核通过率 100%</small></span>
+          <span class="rank-score">946</span>
+        </li>
+        <li class="rank-item">
+          <span class="rank-no">2</span>
+          <span><b>青岛 · 海风定向社</b><small>参与 7 场 / 复核通过率 98%</small></span>
+          <span class="rank-score">921</span>
+        </li>
+        <li class="rank-item">
+          <span class="rank-no">3</span>
+          <span><b>西安 · 城墙慢跑团</b><small>参与 6 场 / 复核通过率 100%</small></span>
+          <span class="rank-score">905</span>
+        </li>
+        <li class="rank-item">
+          <span class="rank-no">4</span>
+          <span><b>杭州 · 运河配速组</b><small>参与 6 场 / 复核通过率 96%</small></span>
+          <span class="rank-score">884</span>
+        </li>
+        <li class="rank-item">
+          <span class="rank-no">5</span>
+          <span><b>厦门 · 环岛接力队</b><small>参与 5 场 / 复核通过率 99%</small></span>
+          <span class="rank-score">862</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Guide</span>
+        <h2 id="guideTitle">新手入门：第一次参加 911每日一赛 要做的事</h2>
+        <p>
+          新手的第一个误区是把 911每日一赛 当成比赛来应对。它更像一份每日清单：今天完成了，今天就赢了一小局。
+          下面四步可以帮助你在第一周内顺利建立节奏。
+        </p>
+      </div>
+      <div class="rule-grid">
+        <div class="rule">
+          <h3>第一步：选低难度项目</h3>
+          <p>先从策略答题或核心耐力循环开始，不需要场地与装备，室内就能完成，能快速建立“我每天都能完成”的信心。</p>
+        </div>
+        <div class="rule">
+          <h3>第二步：固定时间段</h3>
+          <p>把 911每日一赛 放在每天相对固定的 30 分钟窗口里，比如早饭后或下班后。时间稳定了，习惯才不会被情绪带走。</p>
+        </div>
+        <div class="rule">
+          <h3>第三步：找一位同城伙伴</h3>
+          <p>组队项目会强制你与队友同步节奏。城市的街道比任何健身房都更容易让人保持新鲜感。</p>
+        </div>
+        <div class="rule">
+          <h3>第四步：回头看复盘</h3>
+          <p>每周花五分钟看自己的错题与配速曲线，这比盲目增加训练量更有价值。911每日一赛 的复盘页会给出可执行的改进建议。</p>
+        </div>
+      </div>
+      <p style="margin-top:1.4rem;color:var(--ink-2);">
+        需要提醒的是，连续参与固然值得鼓励，但每周至少留出一天完全不安排挑战，让身体与判断力都有恢复的空间。
+        911每日一赛 的目标是让挑战成为生活的一部分，而不是让生活为挑战让路。
+      </p>
+    </div>
+  </section>
+
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">911每日一赛 常见问题</h2>
+        <p>以下是参与者在开赛前后最常问到的问题，点击即可展开查看。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>911每日一赛 需要交报名费吗？</summary>
+          <p>不需要。所有日常场次对参与者完全开放，不设报名费与押金。部分线下组队项目可能产生场地或交通成本，均由参与者自行承担，赛前会明确提示。</p>
+        </details>
+        <details>
+          <summary>错过某一天的比赛会影响月度排名吗？</summary>
+          <p>会有一定影响，但不存在“一次缺席全盘归零”的机制。月度积分按参与场次的平均分计算，因此缺席一天只会减少一次加分机会，不会让此前成绩作废。</p>
+        </details>
+        <details>
+          <summary>成绩是怎么保证公平的？</summary>
+          <p>体能类项目采用统一折算标准并叠加城市系数，答题类项目由题库系统随机抽题，创意类项目采用社区投票与专业评审双轨打分。所有申诉都在 24 小时内由双人交叉复核。</p>
+        </details>
+        <details>
+          <summary>可以在其他城市参与组队项目吗？</summary>
+          <p>可以。组队项目不强制要求队友同城，但会按参与者所在地分别计入城市榜。异地组队时建议提前约定好各自的打卡时间，避免影响整体完成度。</p>
+        </details>
+        <details>
+          <summary>创作作品被采纳后有署名吗？</summary>
+          <p>有。所有入选年度合集的创意作品都会保留创作者署名与所属城市，展示前会与作者确认文案，任何形式的对外使用都需经过本人同意。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>911每日一赛</h3>
+        <p style="font-size:.9rem;">
+          每天一场、全年不断线的日常挑战品牌。911每日一赛 相信稳定胜过爆发，
+          用透明的规则与可查的数据，让每一次参与都有明确回报。
+        </p>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#schedule">赛事日程</a></li>
+          <li><a href="#races">今日挑战</a></li>
+          <li><a href="#rules">玩法规则</a></li>
+          <li><a href="#ranking">成绩榜单</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与支持</h3>
+        <ul>
+          <li><a href="#guide">新手入门</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><button class="linklike" id="openSubmit" style="background:none;border:0;padding:0;color:#a9c7df;font-size:.9rem;">投稿入口</button></li>
+          <li><button class="linklike" id="openAuthor" style="background:none;border:0;padding:0;color:#a9c7df;font-size:.9rem;">赛事团队</button></li>
+        </ul>
+      </div>
+      <div>
+        <h3>城市分站</h3>
+        <ul>
+          <li>成都 · 少城分站</li>
+          <li>青岛 · 海风分站</li>
+          <li>西安 · 城墙分站</li>
+          <li>杭州 · 运河分站</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 911每日一赛 · 每日挑战赛事品牌</span>
+      <span>信息更新时间：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal-box">
+    <h3 id="submitTitle">向 911每日一赛 投稿</h3>
+    <p style="font-size:.9rem;color:var(--ink-2);">提交你的项目创意或复盘笔记，入选后将在下一期赛程中公布。</p>
+    <label for="subName">昵称</label>
+    <input id="subName" type="text" placeholder="请输入昵称">
+    <label for="subCity">所在城市</label>
+    <input id="subCity" type="text" placeholder="例如：成都">
+    <label for="subContent">内容</label>
+    <textarea id="subContent" rows="4" placeholder="用 100 字以内描述你的想法"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" style="background:#eef4f9;color:var(--ink-2);border:1px solid var(--line)" data-close>取消</button>
+      <button class="btn btn-primary" id="submitSend">提交</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorTitle">
+  <div class="modal-box">
+    <h3 id="authorTitle">911每日一赛 赛事团队</h3>
+    <p style="font-size:.92rem;color:var(--ink-2);">
+      赛事团队由赛程设计、裁判复核、城市运营与社区内容四个小组组成，常驻成都与青岛两地办公，另有 24 个城市合作站点负责线下组队项目落地。
+    </p>
+    <p style="font-size:.92rem;color:var(--ink-2);">
+      所有场次的评分口径在开赛前七天公示，复核申请在成绩公布后 24 小时内受理。团队不接受任何形式的加急插队，也不提供付费保名次服务。
+    </p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" data-close>我知道了</button>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "911每日一赛",
+  "url": "https://www.911dailyrace.example/",
+  "description": "911每日一赛是面向城市竞技爱好者的每日挑战品牌，提供赛事日程、玩法规则、成绩榜单与新手入门指南。",
+  "foundingDate": "2021-09-11",
+  "areaServed": "中国",
+  "sameAs": [
+    "https://www.911dailyrace.example/races",
+    "https://www.911dailyrace.example/schedule"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "911每日一赛",
+  "url": "https://www.911dailyrace.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.911dailyrace.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* -------- toast -------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* -------- mobile nav -------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* -------- filter tabs -------- */
+  var tabs = document.querySelectorAll('.tab');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var noResult = document.getElementById('noResult');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var text = card.textContent.toLowerCase();
+      var matchTag = (currentFilter === 'all') || (tag === currentFilter);
+      var matchQuery = !q || text.indexOf(q) !== -1;
+      var show = matchTag && matchQuery;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.style.display = visible ? 'none' : 'block';
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      currentFilter = tab.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  var searchInput = document.getElementById('searchInput');
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 180);
+  });
+
+  /* -------- likes -------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var liked = btn.classList.toggle('liked');
+      span.textContent = liked ? (base + 1) : base;
+      toast(liked ? '已为该项目点赞' : '已取消点赞');
+    });
+  });
+
+  /* -------- save -------- */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '🔖 收藏';
+      toast(saved ? '已加入收藏，可在个人页查看' : '已取消收藏');
+    });
+  });
+
+  /* -------- modals -------- */
+  function openModal(id){
+    document.getElementById(id).classList.add('open');
+  }
+  function closeModals(){
+    document.querySelectorAll('.modal').forEach(function(m){ m.classList.remove('open'); });
+  }
+  document.getElementById('openSubmit').addEventListener('click', function(){ openModal('submitModal'); });
+  document.getElementById('openAuthor').addEventListener('click', function(){ openModal('authorModal'); });
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click', closeModals);
+  });
+  document.querySelectorAll('.modal').forEach(function(m){
+    m.addEventListener('click', function(e){
+      if(e.target === m) closeModals();
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeModals();
+  });
+
+  document.getElementById('submitSend').addEventListener('click', function(){
+    var name = document.getElementById('subName').value.trim();
+    var city = document.getElementById('subCity').value.trim();
+    var content = document.getElementById('subContent').value.trim();
+    if(!name || !city || !content){
+      toast('请完整填写昵称、城市与内容');
+      return;
+    }
+    closeModals();
+    toast('投稿已收到，感谢你的参与');
+    document.getElementById('subName').value = '';
+    document.getElementById('subCity').value = '';
+    document.getElementById('subContent').value = '';
+  });
+
+  /* -------- back to top -------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* -------- nav active state -------- */
+  var navLinks = document.querySelectorAll('.nav-link');
+  var sections = [];
+  navLinks.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if(el) sections.push({link:a, el:el});
+  });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navLinks.forEach(function(a){ a.classList.remove('active'); });
+          var found = sections.find(function(s){ return s.el === entry.target; });
+          if(found) found.link.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s.el); });
+  }
+})();
+</script>
+</body>
+</html>
